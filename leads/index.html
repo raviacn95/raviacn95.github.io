@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Lead dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lead dashboard</h1>
+    <p id="updated">Locked</p>
+  </header>
+  <form id="unlock">
+    <label for="passphrase">Passphrase</label>
+    <div class="row">
+      <input id="passphrase" type="password" autocomplete="current-password" required>
+      <button type="submit">Unlock</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <main id="board" hidden>
+    <section id="tiles" aria-label="Totals"></section>
+    <section>
+      <h2>Runs</h2>
+      <div class="scroll">
+        <table id="runs">
+          <thead><tr><th>Run</th><th>Source</th><th class="num">Scraped</th><th class="num">Leads</th><th>Filtered out</th><th>Warnings</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Findings</h2>
+      <div class="filters">
+        <select id="run-filter" aria-label="Run"></select>
+        <select id="track-filter" aria-label="Track"></select>
+        <input id="search" type="search" placeholder="Search role, company, person or text" aria-label="Search">
+        <label><input id="mail-filter" type="checkbox"> With email</label>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="leads"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
