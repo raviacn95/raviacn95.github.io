@@ -147,3 +147,11 @@ $("#unlock").addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+
+// Only the copy served from this PC takes the passphrase from the address (npm run leads:dashboard:open);
+// the public page never reads it from there.
+if (["127.0.0.1", "localhost"].includes(location.hostname) && location.hash.length > 1) {
+  const passphrase = decodeURIComponent(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname);
+  load(passphrase).then(show).catch((err) => fail(err.name === "OperationError" ? "That passphrase does not open this dashboard." : `Could not load the dashboard: ${err.message}`));
+}
