@@ -58,3 +58,5 @@ article p { margin: 4px 0; }
 .note { color: var(--warn); font-size: 13px; }
 .links { display: flex; flex-wrap: wrap; gap: 14px; overflow-wrap: anywhere; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

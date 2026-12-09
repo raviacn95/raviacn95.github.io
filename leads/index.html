@@ -15,9 +15,11 @@
     <p id="updated">Locked</p>
   </header>
   <form id="unlock">
+    <label for="user" class="sr-only">Account</label>
+    <input id="user" class="sr-only" name="username" type="text" autocomplete="username" value="lead-dashboard" readonly tabindex="-1">
     <label for="passphrase">Passphrase</label>
     <div class="row">
-      <input id="passphrase" type="password" autocomplete="current-password" required>
+      <input id="passphrase" name="password" type="password" autocomplete="current-password" autofocus required>
       <button type="submit">Unlock</button>
     </div>
     <p id="error" role="alert" hidden></p>
